@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>♥</title>
+<meta name="claude:search" content="Открытка с кодом: сначала нужно ввести дату, затем открывается праздничная страница: на тёмном фоне рисуется знак бесконечности, в центре появляется пульсирующее сердце, затем плавно проявляется поздравление с днём рождения. Вокруг летят маленькие сердечки. Нажатие на сердце запускает анимацию заново.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px);height:100%}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;min-height:100%;background:radial-gradient(circle at 50% 30%,#2a0a1f 0%,#0b0210 75%) fixed;color:#ffd9e6;font-family:Georgia,'Times New Roman',serif;overflow-x:hidden;display:flex;-webkit-tap-highlight-color:transparent}
+.stage{width:min(92vw,560px);text-align:center;position:relative;z-index:2;margin:auto;padding:24px 0 40px}
+svg{width:100%;height:auto;overflow:visible;cursor:pointer}
+#inf{fill:none;stroke:url(#g);stroke-width:5;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 8px #ff4d8d);stroke-dasharray:1000;stroke-dashoffset:1000}
+.play #inf{animation:draw 3.2s ease-in-out forwards}
+#heart{fill:#ff2d6f;filter:drop-shadow(0 0 14px #ff2d6f);transform-box:fill-box;transform-origin:center;transform:scale(0);opacity:0}
+.play #heart{animation:pop .8s 2.6s cubic-bezier(.2,1.6,.4,1) forwards,beat 1.2s 3.5s ease-in-out infinite}
+h1{font-weight:normal;font-size:clamp(24px,6.5vw,36px);letter-spacing:.04em;margin:14px 0 14px;opacity:0;transform:translateY(10px)}
+.t{margin:0 0 14px;opacity:0;transform:translateY(10px);font-size:clamp(16px,4.3vw,19px);line-height:1.6;color:#ffc2d6}
+.hint{font-size:13px;color:#ff9ebd;opacity:0;margin-top:20px}
+.play h1{animation:fade 1.2s 3.6s forwards}
+.play .t{animation:fade 1.4s var(--d) forwards}
+.play .hint{animation:fadeh 1.2s 11s forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes pop{to{transform:scale(1);opacity:1}}
+@keyframes beat{0%,100%{transform:scale(1)}15%{transform:scale(1.22)}30%{transform:scale(1)}45%{transform:scale(1.14)}}
+@keyframes fade{to{opacity:1;transform:none}}
+@keyframes fadeh{to{opacity:.7}}
+.f{position:fixed;bottom:-40px;pointer-events:none;z-index:1;opacity:0;animation:rise linear forwards}
+@keyframes rise{0%{opacity:0;transform:translateY(0) scale(.6)}10%{opacity:.8}100%{opacity:0;transform:translateY(-110vh) scale(1.2) rotate(20deg)}}
+
+#gate{width:min(88vw,420px);text-align:center;margin:auto;padding:24px 0;position:relative;z-index:2;transition:opacity .8s,transform .8s}
+#gate.out{opacity:0;transform:scale(.96);pointer-events:none}
+#gate .ico{font-size:54px;color:#ff2d6f;filter:drop-shadow(0 0 14px #ff2d6f);animation:beat 1.4s ease-in-out infinite;display:inline-block}
+#gate h2{font-weight:normal;font-size:clamp(22px,6vw,30px);margin:14px 0 6px;letter-spacing:.03em}
+#gate .sub{margin:0 0 22px;color:#ff9ebd;font-size:15px}
+#code{width:100%;padding:14px 16px;font:inherit;font-size:24px;text-align:center;letter-spacing:.12em;color:#ffd9e6;background:rgba(255,255,255,.06);border:1.5px solid #ff4d8d;border-radius:14px;outline:none;box-shadow:0 0 18px rgba(255,77,141,.25)}
+#code::placeholder{color:#b36a86;letter-spacing:.08em}
+#go{margin-top:14px;width:100%;padding:14px;font:inherit;font-size:18px;color:#fff;background:linear-gradient(90deg,#ff4d8d,#c77dff);border:0;border-radius:14px;cursor:pointer;box-shadow:0 0 20px rgba(255,45,111,.4)}
+#err{min-height:22px;margin-top:12px;color:#ff7a9e;font-size:15px}
+.shake{animation:shake .45s}
+@keyframes shake{20%,60%{transform:translateX(-9px)}40%,80%{transform:translateX(9px)}}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div id="gate">
+  <div class="ico">♥</div>
+  <h2>Дата начала наших отношений</h2>
+  <p class="sub">Введи её, чтобы открыть сюрприз</p>
+  <input id="code" type="text" inputmode="numeric" autocomplete="off" maxlength="10" placeholder="ДД.ММ.ГГГГ" aria-label="Дата начала отношений">
+  <button id="go" type="button">Открыть ♥</button>
+  <div id="err"></div>
+</div>
+<div class="stage" id="stage" hidden>
+  <svg id="art" viewBox="0 0 400 200" aria-label="Бесконечность и сердце">
+    <defs>
+      <linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#ff9ebd"/><stop offset=".5" stop-color="#ff2d6f"/><stop offset="1" stop-color="#c77dff"/></linearGradient>
+    </defs>
+    <path id="inf" pathLength="1000" d="M200,100 C240,40 340,40 340,100 C340,160 240,160 200,100 C160,40 60,40 60,100 C60,160 160,160 200,100 Z"/>
+    <path id="heart" transform="translate(178 78) scale(.44)" d="M50 88 C20 65 5 48 5 30 C5 16 16 6 29 6 C38 6 46 11 50 19 C54 11 62 6 71 6 C84 6 95 16 95 30 C95 48 80 65 50 88 Z"/>
+  </svg>
+  <h1>С днём рождения, любимая моя 💘</h1>
+  <p class="t" style="--d:4.8s">Желаю всего самого лучшего и побольше денег)) А если честно — просто хочу, чтобы ты была счастлива, рядом были свои люди и улыбка была настоящей. Пусть сбудется всё, о чём мечтаешь.</p>
+  <p class="t" style="--d:7.4s">Так рада, что мы с тобой познакомились ты потрясающая, самая красивая. Обожаю проводить с тобой время, ты мне очень дорога правда не жалею что нашли общий язык. Оставайся такой же тёплой, доброй и сногсшибательной — просто спасибо, что ты есть.</p>
+  <p class="t" style="--d:10.4s">С днём рождения!! Обнимаю и очень люблю, родная 🥹❤️‍🔥🌹</p>
+  <div class="hint">нажми на сердце, чтобы посмотреть ещё раз</div>
+</div>
+<script>
+var stage=document.getElementById('stage'),timer=null,delay=null;
+function spawn(){
+  var e=document.createElement('div');e.className='f';e.textContent=['♥','❤','💗'][Math.floor(Math.random()*3)];
+  e.style.left=Math.random()*100+'vw';e.style.fontSize=(12+Math.random()*22)+'px';e.style.color='#ff4d8d';
+  e.style.animationDuration=(5+Math.random()*5)+'s';
+  document.body.appendChild(e);setTimeout(function(){e.remove()},11000);
+}
+function start(){
+  stage.classList.remove('play');void stage.offsetWidth;stage.classList.add('play');
+  clearInterval(timer);clearTimeout(delay);
+  delay=setTimeout(function(){timer=setInterval(spawn,350)},2600);
+}
+document.getElementById('art').addEventListener('click',start);
+/* === КОД: дата начала отношений в формате ДДММГГГГ (точки не важны) === */
+var SECRET='07122026';
+var codeEl=document.getElementById('code'),errEl=document.getElementById('err'),gate=document.getElementById('gate');
+codeEl.addEventListener('input',function(){
+  var d=codeEl.value.replace(/\D/g,'').slice(0,8),o=d;
+  if(d.length>4)o=d.slice(0,2)+'.'+d.slice(2,4)+'.'+d.slice(4);
+  else if(d.length>2)o=d.slice(0,2)+'.'+d.slice(2);
+  codeEl.value=o;errEl.textContent='';
+});
+function tryOpen(){
+  if(codeEl.value.replace(/\D/g,'')===SECRET){
+    gate.classList.add('out');
+    setTimeout(function(){gate.hidden=true;stage.hidden=false;start();},800);
+  }else{
+    errEl.textContent='Не та дата, попробуй ещё 💔';
+    codeEl.classList.remove('shake');void codeEl.offsetWidth;codeEl.classList.add('shake');
+  }
+}
+document.getElementById('go').addEventListener('click',tryOpen);
+codeEl.addEventListener('keydown',function(e){if(e.key==='Enter')tryOpen();});
+
+</script>
+</body>
+</html>
